@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Exact attainment and minimum cardinality for the Euclidean two-center problem on the unit square}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{[0,1]^2}
+\newcommand{\dsq}[2]{\Delta(#1,#2)}
+\newcommand{\rstar}{R_*}
+\title{Exact Attainment and Minimum Cardinality\\[3pt]
+for the Euclidean Two-Center Problem on the Unit Square}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+\begin{abstract}
+The minimum number of point demands whose unrestricted Euclidean two-center
+radius equals that of the entire unit square is exactly five. We give an
+exact five-point witness and prove that every set of at most four square
+points is coverable at a strictly smaller radius. The proof uses a
+far-region disk lemma, a four-vertex graph dichotomy, and exact squared
+Euclidean distances. Its logical stages correspond to those in the
+accompanying Lean/Mathlib formalization.
+\end{abstract}
+
+\section{Definitions and theorem}
+Let $Q=\QQ$ and let centers be arbitrary points of $\RR^2$. Write
+\[
+ \Delta(x,y)=(x_1-y_1)^2+(x_2-y_2)^2=\|x-y\|_2^2.
+\]
+For a nonempty $S\subseteq Q$, its two-center radius is
+\[
+ \rho_2(S)=\inf_{c_1,c_2\in\RR^2}\ \sup_{x\in S}
+       \min\{\|x-c_1\|_2,\|x-c_2\|_2\}.
+\]
+Equivalently, a radius $r\ge0$ is \emph{feasible} for $S$ if some centers
+$c_1,c_2$ satisfy
+\[
+ \forall x\in S,\qquad
+ \Delta(x,c_1)\le r^2\quad\text{or}\quad\Delta(x,c_2)\le r^2.
+\]
+Fix the exact constants
+\[
+ d=\frac{\sqrt5}{2},\qquad \rstar=\frac{d}{2}=\frac{\sqrt5}{4},
+ \qquad d^2=\frac54,\qquad \rstar^2=\frac5{16}.
+\]
+Consider the finite set
+\[
+ W=\left\{(0,0),(1,\tfrac12),(0,1),(1,0),(\tfrac12,1)\right\}.
+\]
+
+\begin{theorem}[Exact attainment and minimum cardinality]\label{thm:main}
+One has
+\[
+ \rho_2(Q)=\rho_2(W)=\rstar=\frac{\sqrt5}{4}.
+\]
+Every nonempty finite $S\subseteq Q$ with $|S|\le4$ satisfies
+$\rho_2(S)<\rstar$. Therefore
+\[
+ \boxed{\min\bigl\{|S|:\ \varnothing\ne S\subseteq Q\text{ finite},\ 
+                  \rho_2(S)=\rho_2(Q)\bigr\}=5.}
+\]
+More strongly, for every four-tuple $a,b,c,e\in Q$ (repetitions allowed),
+there are $t\in[0,5/16)$ and $u,v\in\RR^2$ such that
+\[
+ \forall x\in\{a,b,c,e\},\qquad
+ \Delta(x,u)\le t\quad\text{or}\quad\Delta(x,v)\le t.
+\]
+\end{theorem}
+
+\section{The far-region disk lemma}
+For $q\in Q$ define
+\[
+ F(q)=\{z\in Q:\Delta(z,q)\ge5/4\}.
+\]
+
+\begin{lemma}[Far-region disk lemma]\label{lem:far}
+For every $q\in Q$ there is a center $c\in Q$ with
+\[
+ \Delta(z,c)\le\frac14\qquad\text{for every }z\in F(q).
+\]
+In particular, any two points in $F(q)$ have distance at most $1<d$.
+\end{lemma}
+
+\begin{proof}
+Reflections across the two midlines of $Q$ preserve squared distances,
+so we may suppose $q=(a,b)$ with $0\le a,b\le1/2$.
+Let $z=(x,y)\in F(q)$. If $x<1/2$, then
+\[
+ |x-a|\le\frac12,\qquad |y-b|\le1,\qquad
+ (x-a)^2+(y-b)^2\ge\frac54.
+\]
+Equality must hold in both coordinate bounds, which forces
+\[
+ q=(\tfrac12,0),\qquad z=(0,1).
+\]
+By interchanging the coordinates, if $y<1/2$, the corresponding
+exception is
+\[
+ q=(0,\tfrac12),\qquad z=(1,0).
+\]
+At $q=(1/2,0)$, the only far points are $(0,1)$ and $(1,1)$;
+they satisfy $\Delta(z,(1/2,1))=1/4$. At $q=(0,1/2)$, the
+only far points are $(1,0)$ and $(1,1)$; they satisfy
+$\Delta(z,(1,1/2))=1/4$. These are the two exceptional disks.
+
+Otherwise, $q$ is neither exceptional location, and every $z\in F(q)$
+satisfies $x,y\ge1/2$. Consequently $a\le x$ and $b\le y$, so
+\[
+ \frac54\le(x-a)^2+(y-b)^2\le x^2+y^2.
+\]
+Writing $s=x+y\in[1,2]$ and using
+$(1-x)(1-y)\ge0$, we get $xy\ge s-1$, hence
+\[
+ \frac54\le x^2+y^2=s^2-2xy\le1+(s-1)^2.
+\]
+Since $s\ge1$, the last inequality implies $s\ge3/2$.
+Thus, with $c=(1,1)$,
+\[
+ \Delta(z,c)=(1-x)^2+(1-y)^2
+ \le\bigl((1-x)+(1-y)\bigr)^2
+ =(2-s)^2\le\frac14.
+\]
+Undoing the reflections produces a suitable center for each $q\in Q$.
+The final assertion follows from the triangle inequality inside a
+disk of radius $1/2$.
+\end{proof}
+
+\begin{corollary}[Every triple has a near pair]\label{cor:triple}
+For any $a,b,c\in Q$, at least one of
+\[
+ \Delta(a,b)<\frac54,\qquad
+ \Delta(a,c)<\frac54,\qquad
+ \Delta(b,c)<\frac54
+\]
+holds.
+\end{corollary}
+\begin{proof}
+If all three distances squared were at least $5/4$, then $b,c\in F(a)$.
+Lemma~\ref{lem:far} would yield $\|b-c\|_2\le1<\sqrt5/2$,
+a contradiction.
+\end{proof}
+
+\section{The four-vertex dichotomy and strict covering bound}
+Call a pair of points \emph{near} when its squared distance is $<5/4$.
+
+\begin{lemma}[Four-vertex graph dichotomy]\label{lem:graph}
+Let $G$ be a simple graph on four labeled vertices such that every
+three vertices contain an edge. Then either $G$ contains two disjoint
+edges or $G$ has an isolated vertex.
+\end{lemma}
+\begin{proof}
+Suppose there are no two disjoint edges. Then all edges pairwise
+intersect. If they share one common endpoint, the other three vertices
+form an independent triple, contrary to the hypothesis. Otherwise,
+there are two edges $\{i,j\}$ and $\{i,k\}$ and an edge not containing
+$i$. Pairwise intersection forces this last edge to be $\{j,k\}$.
+Every edge must intersect all three sides of this triangle, and hence
+must itself be a side of the triangle. The fourth vertex is isolated.
+\end{proof}
+
+\begin{proposition}[Strict four-point certificate]\label{prop:four}
+Given any $a,b,c,e\in Q$, repetitions allowed, there exist
+$0\le t<5/16$ and $u,v\in\RR^2$ such that each of $a,b,c,e$
+has squared distance at most $t$ from $u$ or from $v$.
+\end{proposition}
+\begin{proof}
+Construct a graph on the four \emph{indexed} points, placing an edge
+between two indices exactly when the corresponding points are near.
+Corollary~\ref{cor:triple} says that every three vertices contain an
+edge. Apply Lemma~\ref{lem:graph}.
+
+If the graph has two disjoint edges, relabel their endpoint pairs as
+$(a,b)$ and $(c,e)$. Their midpoints are
+$u=(a+b)/2$ and $v=(c+e)/2$. The exact squared distances to these
+midpoints equal $\Delta(a,b)/4$ and $\Delta(c,e)/4$, respectively.
+Therefore
+\[
+ t=\max\left\{\frac{\Delta(a,b)}4,
+                \frac{\Delta(c,e)}4\right\}<\frac5{16}
+\]
+is a common squared-radius certificate.
+
+If the graph instead has an isolated vertex, denote its point by $q$
+and the other three by $a,b,c$. Isolation means
+$\Delta(q,a),\Delta(q,b),\Delta(q,c)\ge5/4$. Hence
+$a,b,c\in F(q)$. Lemma~\ref{lem:far} supplies one center $v$
+covering these three with squared radius $1/4$; take $u=q$ to cover
+$q$ exactly. Now $t=1/4<5/16$. Both cases allow repeated points,
+so the proposition holds for every four-tuple.
+\end{proof}
+
+\begin{corollary}[Universal strict improvement]\label{cor:strict}
+Every nonempty finite $S\subseteq Q$ with $|S|\le4$ is feasible at
+some radius $r<\rstar$; in particular, $\rho_2(S)<\rstar$.
+\end{corollary}
+\begin{proof}
+Represent $S$ as a subset of a four-tuple of points of $Q$, padding
+by repetitions. Proposition~\ref{prop:four} gives
+$0\le t<\rstar^2$ and two covering centers. Choose $r=\sqrt t$.
+Then $0\le r<\rstar$ and $r^2=t$, so these same centers cover $S$ at
+radius $r$. Since $\rho_2(S)\le r$, the claim follows.
+\end{proof}
+
+\section{Five-point attainment and completion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The disks of radius $\rstar$ centered at
+\[
+ L=(\tfrac14,\tfrac12),\qquad T=(\tfrac34,\tfrac12)
+\]
+cover the left and right half-rectangles of $Q$. Indeed, the
+farthest corner of either half-rectangle from its center is at squared
+distance
+\[
+ (\tfrac14)^2+(\tfrac12)^2=\frac5{16}=\rstar^2.
+\]
+Hence $\rstar$ is feasible for $Q$, and therefore also for $W$.
+
+Enumerate the witness in the cyclic order
+\[
+ w_0=(0,0),\quad w_1=(1,\tfrac12),\quad w_2=(0,1),
+ \quad w_3=(1,0),\quad w_4=(\tfrac12,1).
+\]
+The five consecutive squared distances (indices modulo five) are
+\[
+ \Delta(w_0,w_1)=\frac54,\quad
+ \Delta(w_1,w_2)=\frac54,\quad
+ \Delta(w_2,w_3)=2,\quad
+ \Delta(w_3,w_4)=\frac54,\quad
+ \Delta(w_4,w_0)=\frac54.
+\]
+Suppose two disks of radius $r\ge0$ cover $W$. Assign each witness
+point to one of the two disks covering it, thereby coloring the five
+cycle vertices with two colors. An odd cycle cannot be properly
+two-colored. Thus some consecutive $w_i,w_{i+1}$ lie in the same disk,
+and the triangle inequality yields
+\[
+ \frac54\le\Delta(w_i,w_{i+1})\le4r^2.
+\]
+It follows that $r\ge\sqrt5/4=\rstar$.
+The same lower bound holds for $Q$, since $W\subseteq Q$.
+Thus $\rho_2(Q)=\rho_2(W)=\rstar$.
+Finally, Corollary~\ref{cor:strict} rules out exact attainment by
+any set of at most four points, whereas $W$ has five points and attains
+$\rstar$. The minimum possible cardinality is five.
+\end{proof}
+
+\paragraph{Correspondence with the Lean proof.}
+The accompanying Lean development uses the same exact squared-distance constant $5/4$ and squared-radius
+threshold $5/16$. Its central results are
+\texttt{far\_region\_disk} (Lemma~\ref{lem:far}),
+\texttt{triple\_near} (Corollary~\ref{cor:triple}),
+\texttt{four\_graph\_dichotomy} (Lemma~\ref{lem:graph}),
+\texttt{four\_cover\_strict\_sq} (Proposition~\ref{prop:four}),
+\texttt{at\_most\_four\_strictly\_better} (Corollary~\ref{cor:strict}),
+and \texttt{five\_witness\_is\_cardinality\_minimal}
+(Theorem~\ref{thm:main} together with the four-point exclusion).
+The Lean definition of a set supported on at most four points uses four
+possibly repeated representatives and therefore also permits the empty
+set; the statement here uses the conventional nonempty domain for
+$\rho_2$. No uniqueness claim for the five-point configuration is made.
+\end{document}

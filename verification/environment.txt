@@ -1,0 +1,30 @@
+Local verification environment
+
+Verification record created: 2026-12-09T23:41:41Z
+
+Linux 7.0.0-44-generic x86_64
+
+Architecture:                            x86_64
+CPU(s):                                  38
+Model name:                              Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      38
+Socket(s):                               1
+
+               total        used        free      shared  buff/cache   available
+Mem:           369Gi        12Gi       306Gi       704Mi        54Gi       357Gi
+Swap:          8.0Gi          0B       8.0Gi
+
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+
+Source and dependency checksums:
+c85fcae44ee7a748e4a3d9b2dcd4e85757c8a6d56a22762a379052bea72771e6  P2MinimalityStandalone_corrected.lean
+37c2cc5a4833a990ad369603752d0e8bf3e4a77402950e9365abd6a58b7743eb  AxiomAudit.lean
+f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7  lean-toolchain
+b2617d1ee00a4da24a36b5abde1cf46993cc4b2a06d36589a24454c6af75730d  lakefile.toml
+fe804d9237adfb9b999a50efa128c9b3fc1509ff567eaab0f1d3ce5af38c4b1e  lake-manifest.json
+
+Dependency cache was already populated.
+The project proof was compiled successfully.
+This was local verification, not a clean-room test.

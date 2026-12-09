@@ -1,0 +1,11 @@
+import Mathlib
+import P2MinimalityStandalone_corrected
+
+#print axioms P2ExactAttainment.square_cover
+#print axioms P2ExactAttainment.square_lower_bound
+#print axioms P2ExactAttainment.witness_cover
+#print axioms P2ExactAttainment.witness_lower_bound
+#print axioms P2ExactAttainment.p2_exact_attainment
+#print axioms P2ExactAttainment.at_most_four_strictly_better
+#print axioms P2ExactAttainment.no_at_most_four_attainment
+#print axioms P2ExactAttainment.five_witness_is_cardinality_minimal
